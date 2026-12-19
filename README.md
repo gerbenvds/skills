@@ -42,3 +42,8 @@ git clone git@github.com:gerbenvds/skills.git ~/src/skills
 ~/src/skills/install.sh ~/.claude/skills ~/.agents/skills # or several agent dirs
 ```
 To update: `git -C ~/src/skills pull && ~/src/skills/install.sh`. The install script removes stale links and never touches real directories.
+
+## Automation
+[`update-upstream.yml`](.github/workflows/update-upstream.yml) runs every Monday, and on demand from the Actions tab:
+- It bumps every source to upstream HEAD and opens or updates **one PR** (`bot/update-upstream`) with compare links. Review the diff and merge it yourself. Upstream prompt changes never land without review.
+- If a bump breaks a patch, that source stays at its old pin and the run opens or updates **an issue** with the error.
